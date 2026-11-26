@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#12213a" name="theme-color"/><title>Irmão da Estrada — Diário de Bordo</title><style>body{margin:0;background:#0b1425;color:#f3f6fc;font:16px system-ui}main{max-width:720px;margin:auto;padding:20px}h1{font-size:25px}h2{font-size:19px}section{background:#17263e;padding:18px;border-radius:15px;margin:15px 0}label{display:block;margin:10px 0 4px;color:#cbd5e1}input{box-sizing:border-box;width:100%;padding:12px;background:#0e1a2c;border:1px solid #53627b;border-radius:8px;color:white;font-size:16px}button{background:#ffb32c;border:0;border-radius:9px;padding:13px 17px;font-size:16px;font-weight:700;margin:8px 8px 4px 0;cursor:pointer}button.secondary{background:#344761;color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{font-size:22px;font-weight:800;color:#ffc15d}.muted{color:#b4c1d4;font-size:13px}article{border-top:1px solid #43516b;padding:12px 0}small{color:#b4c1d4}@media(max-width:460px){.grid{grid-template-columns:1fr}}.expense{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.expense button{grid-column:2}.expense select,.expense textarea{width:100%;padding:12px;background:#0e1a2c;color:white;border:1px solid #53627b;border-radius:8px;box-sizing:border-box}select{box-sizing:border-box;width:100%;padding:12px;background:#0e1a2c;border:1px solid #53627b;border-radius:8px;color:white;font-size:16px}.note{font-size:13px;color:#b4c1d4}.relatorio{width:100%;border-collapse:collapse;font-size:13px;min-width:590px}.relatorio th,.relatorio td{padding:10px 7px;text-align:right;border-bottom:1px solid #43516b}.relatorio th:first-child,.relatorio td:first-child{text-align:left}.relatorio th{color:#ffc15d}.relatorio tfoot{font-weight:bold}
+.tabs{display:flex;gap:7px;overflow-x:auto;position:sticky;top:0;z-index:10;background:#0b1425;padding:10px 0;scrollbar-width:thin}.tabs .tab{white-space:nowrap;background:#253a57;color:#e6edf7;padding:11px 13px;font-size:14px;margin:0;border:1px solid #445b78}.tabs .tab.active{background:#ffb32c;color:#152035;border-color:#ffb32c}[data-panel]{display:none}[data-panel].visible{display:block}section{scroll-margin-top:80px}main{padding-top:12px}
+/* Abas inferiores inspiradas nas guias de planilha Excel */
+main{padding-bottom:95px}
+.sheet-tabs{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:100;margin:0;padding:8px max(10px,calc((100vw - 720px)/2));box-sizing:border-box;background:#101e31;border-top:2px solid #465b72;box-shadow:0 -8px 20px #0005;display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain}
+.sheet-tabs .tab{border-radius:9px 9px 0 0;margin:0;padding:13px 15px;background:#263a55;color:#dce6f5;border:1px solid #3c5372;border-bottom:3px solid #60758e;font-weight:650;flex:0 0 auto}
+.sheet-tabs .tab.active{background:#e8f4e9;color:#155d34;border-color:#2c9a57;border-bottom:3px solid #2c9a57}
+.sheet-tabs .tab:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+@media(max-width:480px){.sheet-tabs .tab{padding:12px 13px;font-size:13px}main{padding-bottom:90px}}
+
+summary{cursor:pointer;padding:12px 0;color:#ffc15d;font-weight:700}details{margin:8px 0}button{min-height:44px}input[type=datetime-local]{color-scheme:dark}
+body{background:#101722}main{max-width:560px;padding:14px 14px 100px}h1{font-size:23px;margin:8px 0}section{background:#1b2839;padding:15px;margin:12px 0;border-radius:18px} .home{background:transparent;padding:0}.eyebrow{font-size:11px;letter-spacing:2px;color:#aabbd0}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tiles button{margin:0;min-height:122px;text-align:left;background:#24364c;color:#fff;border:1px solid #40546e;padding:14px;display:flex;flex-direction:column;gap:5px}.tiles button:first-child{background:#ffb32c;color:#17263e}.tiles button:first-child small{color:#384454}.tiles span{font-size:26px}.tiles small{font-weight:400;font-size:11px}.stage{border:1px solid #43546a;border-radius:12px;padding:12px;margin:12px 0}.stage>label{font-weight:bold;margin-top:0}.stage button{width:calc(50% - 5px);margin:8px 2px 0 0;padding:10px 4px;font-size:13px}.stamp{font-size:12px;color:#b7d8c6;margin:4px 0}.stage details{margin:0}.stage summary{font-size:12px;padding:7px 0}.fuel-volta{display:none}.total-combustivel input{font-weight:700;color:#ffb32c;background:#17263e;border:1px solid #556b85}#trechoUI{margin-bottom:10px}.sheet-tabs{padding:8px;}.sheet-tabs .tab{border-radius:8px;font-size:12px;padding:10px}.grid{grid-template-columns:1fr 1fr}@media(max-width:350px){.grid{grid-template-columns:1fr}}</style><style>.stamp[hidden]{display:none!important}</style></head><body><main><h1>🚛 Irmão da Estrada</h1><p class="muted">Controle local de fretes • backup externo assistido (experimental)</p><section data-panel="resultado" id="painelResultadoMensal"><h2>📊 Resultado do mês</h2><label for="mesResultado21">Selecione o mês</label><input id="mesResultado21" type="month"/><div class="stage" style="text-align:center;background:#24364c"><small>RESULTADO MENSAL ATUAL</small><div id="saldoMensal21" class="metric" style="font-size:34px;margin:10px 0" aria-live="polite">R$ 0,00</div><strong id="statusMensal21">—</strong><p class="muted" style="font-size:12px">Receitas menos despesas registradas, incluindo a viagem em andamento</p></div><div class="grid"><div class="stage"><small>Receitas</small><div class="metric" id="receitasMensal21">R$ 0,00</div></div><div class="stage"><small>Despesas</small><div class="metric" id="despesasMensal21">R$ 0,00</div></div></div><details id="detalhesMensais21" class="stage"><summary style="cursor:pointer;font-weight:bold">Ver despesas por categoria e lançamentos</summary><div id="categoriasMensais21"></div></details><p class="muted" style="font-size:12px">Critério: fretes pela data da viagem; despesas detalhadas e abastecimentos por suas datas; pedágio e custos informados diretamente na viagem pela data da viagem. A viagem em andamento é provisória. O resultado não inclui custos não lançados nem reservas estimadas.</p></section><section class="home" data-panel="inicio"><p class="eyebrow">SEU CONTROLE NA ESTRADA</p><h2>Acompanhe seu resultado</h2><div class="tiles"><button onclick="abrirAba('resultado')"><span>💰</span>Resultado mensal<small>Saldo e despesas detalhadas</small></button><button onclick="abrirAba('viagem')"><span>🚛</span>Viagem<small>Coleta, entrega e devolução</small></button><button onclick="abrirAba('abastecimento')"><span>⛽</span>Abastecer<small>Posto, litros e preço</small></button><button onclick="abrirAba('despesas')"><span>💳</span>Despesa<small>Gastos e manutenção</small></button><button onclick="abrirAba('mensal')"><span>📊</span>Resumo mensal<small>Receitas e custos</small></button><button onclick="abrirAba('relatorios')"><span>📋</span>Transportadoras<small>Comparar resultados</small></button><button onclick="abrirAba('historico')"><span>📁</span>Histórico<small>Registros e backup</small></button></div></section><section data-panel="viagem"><h2>Viagem em andamento</h2><div class="grid"><div><label>Data</label><input id="data" type="date"/></div><div><label>Frete recebido (R$)</label><input id="frete" inputmode="decimal" placeholder="0,00"/></div></div><label>Nome da transportadora</label><input id="transportadora" placeholder="Ex.: Transportadora XYZ"/><div class="stage"><label>01 · Coleta</label><input id="origem" placeholder="TECON Guarujá"/><details><summary>Horários (opcional)</summary><label>Data e horário de chegada (opcional)</label><input id="origemChegada" type="datetime-local"/><label>Data e horário de saída (opcional)</label><input id="origemSaida" type="datetime-local"/></details><p class="stamp" id="stamp-origem"></p></div><div class="stage"><label>02 · Carregamento / entrega</label><input id="destino" placeholder="Rua Erva-Andorinha, SP"/><details><summary>Horários (opcional)</summary><label>Data e horário de chegada (opcional)</label><input id="destinoChegada" type="datetime-local"/><label>Data e horário de saída (opcional)</label><input id="destinoSaida" type="datetime-local"/></details><p class="stamp" id="stamp-destino"></p></div><div class="stage"><label>03 · Devolução (opcional)</label><input id="retorno" placeholder="CCIS Guarujá"/><details><summary>Horários (opcional)</summary><label>Data e horário de chegada (opcional)</label><input id="retornoChegada" type="datetime-local"/><label>Data e horário de saída (opcional)</label><input id="retornoSaida" type="datetime-local"/></details><p class="stamp" id="stamp-retorno"></p></div><input id="pedagios" type="hidden"/><div class="stage"><label>🛣️ Pedágios da viagem</label>
+<input type="hidden" id="pedagioItens"/>
+<div class="grid"><div><label>Praça (opcional)</label><input id="pracaPedagio22" placeholder="Ex.: Anchieta"/></div><div><label>Valor (R$)</label><input id="valorPedagio22" inputmode="decimal" placeholder="0,00"/></div></div>
+<div class="grid"><div><label>Quem pagou?</label><select id="pagadorPedagio22"><option value="motorista">Motorista / proprietário</option><option value="transportadora">Transportadora / embarcador</option></select></div><div><label>Forma</label><select id="formaPedagio22"><option value="tag">TAG</option><option value="vale">Vale-pedágio</option><option value="dinheiro">Dinheiro</option><option value="outro">Outro</option></select></div></div>
+<button type="button" class="secondary" onclick="adicionarPedagio22()">+ Adicionar pedágio</button>
+<div id="listaPedagios22"></div><div class="metric" id="totalPedagios22">R$ 0,00</div><small class="muted">Só os pedágios pagos por você entram como despesa. Os lançamentos são somados automaticamente.</small>
+<details><summary>Valor total antigo (viagens anteriores)</summary><label>Total anterior (R$)</label><input id="pedagioValor" inputmode="decimal" placeholder="0,00"/><label>Responsável</label><select id="pedagioPagador"><option value="motorista">Motorista / proprietário</option><option value="transportadora">Transportadora / embarcador</option></select><label>Forma</label><select id="pedagioForma"><option value="tag">TAG</option><option value="vale">Vale-pedágio</option><option value="dinheiro">Dinheiro</option><option value="outro">Outro</option></select><small class="muted">Use apenas para corrigir registros antigos. Ao adicionar pedágios individuais, esse campo é zerado para evitar duplicidade.</small></details></div><details><summary>Documentação opcional</summary><label>NF / CIOT / MDF-e</label><input id="documentos"/></details><div class="stage" id="vozKm"><label>🎙️ Quilometragem e valor do frete</label><p class="muted" style="font-size:12px">Digite normalmente ou toque no microfone e diga: “KM inicial 245300, KM final 245680, frete 2800 reais”.</p><div class="grid"><div><label for="kmInicioRapido">KM inicial</label><input id="kmInicioRapido" type="text" inputmode="numeric" placeholder="Hodômetro inicial" /></div><div><label for="kmFimRapido">KM final</label><input id="kmFimRapido" type="text" inputmode="numeric" placeholder="Hodômetro final" /></div></div><button type="button" id="btnVoz" class="secondary" onclick="ouvirViagem()">🎙️ Preencher por voz</button><p class="muted" id="vozStatus" role="status" aria-live="polite" style="font-size:12px">A voz depende do navegador e pode exigir internet. Confira os números antes de salvar.</p><p class="muted" id="kmResumoRapido" style="font-size:12px"></p></div><details><summary>Quilometragem e despesas adicionais</summary><div class="grid"><div><label>Hodômetro inicial (km)</label><input id="kmInicio" inputmode="decimal"/></div><div><label>Hodômetro final (km)</label><input id="kmFim" inputmode="decimal"/></div><div><label>Km ida (opcional)</label><input id="kmIda" inputmode="decimal"/></div><div><label>Km volta (opcional)</label><input id="kmVolta" inputmode="decimal"/></div><div><label>Alimentação (R$)</label><input id="alimentacao" inputmode="decimal"/></div><div><label>Outras despesas (R$)</label><input id="outras" inputmode="decimal"/></div><div><label>Reserva manutenção (R$/km)</label><input id="manutKm" inputmode="decimal" placeholder="Opcional"/></div></div></details><p></p><div class="stage"><strong>📊 Resultado parcial da viagem</strong><div id="resumoParcialViagem" aria-live="polite" style="line-height:1.8"></div><small class="muted">Saldo operacional estimado. Não representa lucro líquido contábil.</small></div><button onclick="salvar()">Finalizar e salvar viagem</button><button class="secondary" onclick="if(confirm('Limpar viagem em andamento?'))limpar()">Limpar campos</button></section><section data-panel="abastecimento"><h2>Abastecimento rápido</h2><p class="note">Registre um abastecimento por vez na viagem atual.</p><label>Data do abastecimento (ajustável)</label><input id="abData" type="date"/><label>Trecho</label><select id="trechoUI" onchange="trocarTrecho()"><option value="ida">Ida</option><option value="volta">Volta</option></select><div class="grid"><div class="fuel-ida"><label>Posto</label><input id="postoIda" placeholder="Ex.: Graal Três Garças"/></div><div class="fuel-ida"><label>Litros</label><input id="litrosIda" inputmode="decimal"/></div><div class="fuel-ida"><input id="precoIda" type="hidden"/><small class="muted">Preço por litro calculado: <strong id="precoCalculadoIda">—</strong></small><div class="total-combustivel"><label for="totalIda">Valor total pago (R$)</label><input id="totalIda" inputmode="decimal" placeholder="0,00" aria-label="Valor total pago"/></div></div><div class="fuel-volta"><label>Posto</label><input id="postoVolta" placeholder="Ex.: Posto na CCIS"/></div><div class="fuel-volta"><label>Litros</label><input id="litrosVolta" inputmode="decimal"/></div><div class="fuel-volta"><input id="precoVolta" type="hidden"/><small class="muted">Preço por litro calculado: <strong id="precoCalculadoVolta">—</strong></small><div class="total-combustivel"><label for="totalVolta">Valor total pago (R$)</label><input id="totalVolta" inputmode="decimal" placeholder="0,00" aria-label="Valor total pago"/></div></div></div><button onclick="salvarAbast()">Salvar abastecimento na viagem</button><div class="stage" id="painelDiesel"><strong>⛽ Diesel da viagem em andamento</strong><div id="dieselTotalViagem" class="metric" aria-live="polite">R$ 0,00</div><small class="muted" id="dieselQtdViagem">0 abastecimentos • 0 litros</small><p class="muted" style="font-size:12px">Esse combustível já é descontado do saldo da viagem. Não registre novamente como despesa.</p></div><div id="abastLista"></div></section><section data-panel="viagem"><h2>Resultado da viagem</h2><div class="grid"><div><small>Saldo operacional</small><div class="metric" id="saldo">—</div></div><div><small>Saldo por km</small><div class="metric" id="saldoKm">—</div></div><div><small>Média geral</small><div class="metric" id="media">—</div></div><div><small>Saldo após reserva de manutenção</small><div class="metric" id="liquido">—</div></div></div><p class="muted" id="detalhe">Preencha os campos para calcular.</p></section><section data-panel="despesas"><h2>Despesas detalhadas da viagem</h2><p class="note">Oficina, peças, manutenção, rastreador, estacionamento e qualquer gasto extra. Não repita aqui o valor que já lançou em “Outras despesas”.</p><div class="grid"><div><label>Categoria</label><select id="catDesp"><option>Oficina</option><option>Manutenção preventiva</option><option>Peças</option><option>Pneus</option><option>Rastreador</option><option>Seguro</option><option>Estacionamento</option><option>Lavagem</option><option>Impostos e taxas</option><option>Outros</option></select></div><div><label>Valor (R$)</label><input id="valorDesp" inputmode="decimal" placeholder="0,00"/></div></div><label>Data da despesa (ajustável)</label><input id="despData" type="date"/><label>Descrição</label><input id="descDesp" placeholder="Ex.: troca de filtro, mensalidade rastreador"/><button class="secondary" onclick="adicionarDesp()" type="button">+ Adicionar despesa</button><div class="stage" id="dieselEmDespesas"><strong>⛽ Combustível — viagem em andamento</strong><div id="dieselItensDespesas" aria-live="polite"></div><p><strong>Total combustível: <span id="dieselDespesasTotal">R$ 0,00</span></strong></p><small class="muted">Lançamentos vindos de Abastecimento. Para editar ou remover, use a aba Abastecimento. O diesel já entra no custo da viagem e não será descontado duas vezes.</small></div><div id="despesasLista"></div><strong>Total das despesas detalhadas: <span id="totalDespesas">R$ 0,00</span></strong></section><section data-panel="despesas"><details><summary>Despesas gerais (fora da viagem)</summary><p class="note">Registre gastos independentes de uma viagem, como mensalidade do rastreador, oficina, seguro e manutenção. Estes gastos aparecem no controle geral e não são abatidos novamente dos fretes.</p><div class="grid"><div><label>Data</label><input id="geralData" type="date"/></div><div><label>Categoria</label><select id="geralCat"><option>Oficina</option><option>Manutenção preventiva</option><option>Peças</option><option>Pneus</option><option>Rastreador</option><option>Seguro</option><option>IPVA/licenciamento</option><option>Impostos e taxas</option><option>Outros</option></select></div><div><label>Valor (R$)</label><input id="geralValor" inputmode="decimal"/></div><div><label>Descrição</label><input id="geralDesc" placeholder="Ex.: rastreador novembro"/></div></div><button onclick="salvarGeral()">Registrar despesa geral</button><p><strong>Total de despesas gerais registradas: <span id="totalGerais">R$ 0,00</span></strong></p><div id="listaGerais"></div></details></section><section data-panel="relatorios"><h2>Relatório por transportadora</h2><p class="note">Compare faturamento, custos registrados e saldo operacional. As despesas gerais não são rateadas automaticamente.</p><div class="grid"><div><label for="periodoRel">Período</label><select id="periodoRel" onchange="mostrarRelatorio()"><option value="todos">Todo o histórico</option><option value="mes">Selecionar mês</option></select></div><div><label for="mesRel">Mês</label><input id="mesRel" onchange="mostrarRelatorio()" type="month"/></div></div><div class="grid" id="resumoRel"></div><div style="overflow-x:auto"><table class="relatorio"><thead><tr><th>Transportadora</th><th>Viagens</th><th>Fretes</th><th>Custos</th><th>Saldo</th><th>Saldo/km</th></tr></thead><tbody id="corpoRel"></tbody></table></div><p class="note" id="notaRel"></p></section><section data-panel="mensal"><h2>📅 Resumo mensal do caminhão</h2><p class="note">Faturamento e despesas por mês. Despesas gerais são abatidas apenas aqui, sem duplicar as despesas já vinculadas às viagens.</p><label for="mesMensal">Selecione o mês</label><input id="mesMensal" onchange="mostrarMensal()" type="month"/><div class="grid" id="metricasMensais"></div><div style="overflow-x:auto"><table class="relatorio"><thead><tr><th>Indicador</th><th>Valor</th></tr></thead><tbody id="tabelaMensal"></tbody></table></div><p class="note" id="notaMensal"></p></section><section data-panel="historico"><h2>Viagens salvas</h2><div id="historico"></div><button class="secondary" onclick="exportar()">📥 Exportar backup completo</button><div class="stage"><label><input id="backupAuto" type="checkbox" onchange="alternarBackupAutomatico(this.checked)" style="width:auto;margin-right:8px">📥 Tentar baixar backup após cada salvamento</label><p class="note">Modo experimental para Chrome Android: após salvar viagem ou despesa geral, tenta baixar um JSON atualizado. O Chrome pode pedir confirmação ou bloquear downloads repetidos. Confira na pasta Downloads; isso NÃO é sincronização automática com Google Drive.</p><p class="stamp" id="backupStatus">Backup externo ainda não confirmado.</p></div><p class="note">Inclui viagens finalizadas, despesas gerais e viagem em andamento (campos, abastecimentos e despesas). Guarde o JSON também no Google Drive. Restaurar substitui os registros locais.</p><label>📤 Restaurar backup</label><input accept="application/json" onchange="importar(event)" type="file"/><p class="muted">Atenção: os registros ficam somente no armazenamento deste navegador. Exporte backups regularmente. Não são sincronizados entre aparelhos.</p></section><nav aria-label="Abas da planilha" class="tabs sheet-tabs"><button class="tab" data-tab="resultado" onclick="abrirAba('resultado')" role="tab" title="Resultado mensal">💰 Resultado</button><button class="tab" data-tab="inicio" onclick="abrirAba('inicio')">⌂ Início</button><button aria-selected="true" class="tab active" data-tab="viagem" onclick="abrirAba('viagem')" role="tab" title="Abrir planilha 🚛 Viagem" type="button">🚛 Viagem</button><button aria-selected="false" class="tab" data-tab="abastecimento" onclick="abrirAba('abastecimento')" role="tab" title="Abrir planilha ⛽ Abastecimento" type="button">⛽ Abastecimento</button><button aria-selected="false" class="tab" data-tab="despesas" onclick="abrirAba('despesas')" role="tab" title="Abrir planilha 💸 Despesas" type="button">💸 Despesas</button><button aria-selected="false" class="tab" data-tab="relatorios" onclick="abrirAba('relatorios')" role="tab" title="Abrir planilha 📊 Relatórios" type="button">📊 Relatórios</button><button aria-selected="false" class="tab" data-tab="mensal" onclick="abrirAba('mensal')" role="tab" title="Abrir resumo mensal" type="button">📅 Resumo mensal</button><button aria-selected="false" class="tab" data-tab="historico" onclick="abrirAba('historico')" role="tab" title="Abrir planilha 📁 Histórico" type="button">📁 Histórico</button></nav></main><script>
+let editViagem=null,editGeral=null,editAb=null,editDesp=null;let abastecimentos=[];let despesasAtuais=[];const ids=['documentos', 'origemChegada', 'origemSaida', 'destinoChegada', 'destinoSaida', 'retornoChegada', 'retornoSaida','pedagioValor','pedagioPagador','pedagioForma','pedagioItens'] .concat(['data','frete','transportadora','origem','destino','retorno','kmInicio','kmFim','postoIda','postoVolta','litrosIda','precoIda','litrosVolta','precoVolta','kmIda','kmVolta','pedagios','alimentacao','outras','manutKm']);const $=id=>document.getElementById(id);const num=id=>Number(String($(id).value||'0').replace(/\./g,'').replace(/\./g,'').replace(',','.'))||0;const br=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});const fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2});function calc(){let km=(num('kmFim')>num('kmInicio')?num('kmFim')-num('kmInicio'):0)||num('kmIda')+num('kmVolta');let litros=num('litrosIda')+num('litrosVolta');let diesel=num('litrosIda')*num('precoIda')+num('litrosVolta')*num('precoVolta');litros+=abastecimentos.reduce((a,b)=>a+b.litros,0);diesel+=abastecimentos.reduce((a,b)=>a+(b.total??b.litros*b.preco),0);let detalhadas=despesasAtuais.reduce((t,d)=>t+d.valor,0);let custos=diesel+($('pedagioValor').value!==''?( $('pedagioPagador').value==='motorista'?num('pedagioValor'):0):num('pedagios'))+num('alimentacao')+num('outras')+detalhadas;let saldo=num('frete')-custos;let reserva=km*num('manutKm');$('saldo').textContent=br(saldo);$('saldoKm').textContent=km?br(saldo/km)+'/km':'—';$('media').textContent=km&&litros?fmt(km/litros)+' km/l':'—';$('liquido').textContent=br(saldo-reserva);$('detalhe').textContent=`Distância: ${km?fmt(km)+' km':'não informada'} · Diesel: ${br(diesel)} · Demais despesas: ${br(custos-diesel)} · Reserva manutenção: ${br(reserva)}. O saldo não inclui custos não lançados.`;return {km,litros,diesel,saldo,reserva,detalhadas};}function obter(){return Object.fromEntries(ids.map(id=>[id,$(id).value]));}function limpar(){editViagem=null;editAb=null;editDesp=null;$("abData").value=hoje();$("despData").value=hoje();document.querySelector("[data-panel=viagem] h2").textContent="Viagem em andamento";abastecimentos=[];mostrarAbast();despesasAtuais=[];mostrarDespesas();ids.forEach(id=>$(id).value='');$('data').value=hoje();$('pedagioPagador').value='motorista';$('pedagioForma').value='tag';calc();rascunho();}function lista(){try{return JSON.parse(localStorage.getItem('stralis_viagens')||'[]')}catch{return []}}function gravar(a){localStorage.setItem('stralis_viagens',JSON.stringify(a));mostrar();mostrarMensal();tentarBackupAutomatico()}function salvar(){if(!$('origem').value||!$('destino').value||!num('frete')){alert('Informe origem, destino e frete.');return}if($("pedagioValor").value!=="")$("pedagios").value="";let c=calc(),a=lista();let registro={id:editViagem??Date.now(),campos:obter(),resumo:c,abastecimentos:abastecimentos.slice(),despesas:despesasAtuais.map(d=>({...d}))};if(editViagem!==null){let i=a.findIndex(x=>x.id===editViagem);if(i<0){alert('Registro não encontrado');return}a[i]=registro}else a.unshift(registro);try{gravar(a)}catch(e){alert('Falha ao salvar. Campos mantidos.');return}alert('Registro salvo com sucesso');limpar()}function mostrar(){mostrarRelatorio();let a=lista();$('historico').innerHTML=a.length?'':'<p class="muted">Nenhuma viagem salva.</p>';a.forEach(v=>{let e=document.createElement('article'),t=document.createElement('strong');t.textContent=`${v.campos.data||'Sem data'} · ${v.campos.transportadora ? v.campos.transportadora+' · ' : ''}${v.campos.origem} → ${v.campos.destino}`;e.appendChild(t);let p=document.createElement('p');p.textContent=`Frete ${br(Number((v.campos.frete||'0').replace(/\./g,'').replace(',','.')))} · Saldo ${br(v.resumo.saldo)} · ${fmt(v.resumo.km)} km`;e.appendChild(p);if(v.campos.postoIda||v.campos.postoVolta){let postos=document.createElement('p');postos.className='note';postos.textContent='⛽ Postos: '+(v.campos.postoIda?'Ida: '+v.campos.postoIda:'')+(v.campos.postoIda&&v.campos.postoVolta?' · ':'')+(v.campos.postoVolta?'Volta: '+v.campos.postoVolta:'');e.appendChild(postos)}if(v.despesas?.length){let x=document.createElement('p');x.className='note';x.textContent=v.despesas.map(d=>d.categoria+': '+br(d.valor)+' ('+d.descricao+')').join(' • ');e.appendChild(x)}let info=document.createElement('p');info.className='note';info.textContent=[v.campos.documentos,...['origem','destino','retorno'].map(k=>[v.campos[k],v.campos[k+'Chegada'],v.campos[k+'Saida']].filter(Boolean).join(' / ')),...(v.abastecimentos||[]).map(b=>b.posto+' '+b.litros+' L')].filter(Boolean).join(' · ');e.append(info);let b=document.createElement('button');b.className='secondary';b.textContent='Excluir';b.onclick=()=>{if(confirm('Excluir esta viagem?'))gravar(lista().filter(x=>x.id!==v.id))};e.appendChild(botaoEditar(()=>editarViagem(v)));e.appendChild(b);$('historico').appendChild(e)})}function exportar(){
+ if(!rascunho()){alert('Não foi possível atualizar o rascunho antes do backup. Confira o armazenamento do navegador.');return}
+ let backup={versao:6,criadoEm:new Date().toISOString(),viagens:lista(),despesasGerais:gerais(),viagemEmAndamento:JSON.parse(localStorage.getItem('stralis_rascunho_v10')||'null')};
+ let blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),link=document.createElement('a');
+ link.href=URL.createObjectURL(blob);link.download='irmao-da-estrada-backup-'+new Date().toISOString().slice(0,10)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+}
+// Backup assistido: tentativa de download externo após uma ação explícita de salvar.
+// A API de arquivos do Chrome Android não garante escrita silenciosa em uma pasta.
+function estadoBackup(){
+ const ativo=localStorage.getItem('irmao_backup_auto_v17')==='1';
+ const c=document.getElementById('backupAuto');if(c)c.checked=ativo;
+ const st=document.getElementById('backupStatus');
+ const ultima=localStorage.getItem('irmao_backup_ultimo_download_v17');
+ if(st)st.textContent=ultima?'Última tentativa de download: '+new Date(ultima).toLocaleString('pt-BR')+'. Confira o arquivo em Downloads.':'Nenhum download automático tentado ainda.';
+}
+function alternarBackupAutomatico(ativo){
+ try{localStorage.setItem('irmao_backup_auto_v17',ativo?'1':'0')}catch(e){alert('Não foi possível guardar a preferência.');return}
+ estadoBackup();
+ if(ativo)alert('Ativado. O Chrome pode bloquear downloads repetidos. Depois de salvar, confira a pasta Downloads. Faça também um backup manual para o Google Drive.');
+}
+function tentarBackupAutomatico(){
+ if(localStorage.getItem('irmao_backup_auto_v17')!=='1')return;
+ try{
+  const backup={versao:7,criadoEm:new Date().toISOString(),viagens:lista(),despesasGerais:gerais(),viagemEmAndamento:JSON.parse(localStorage.getItem('stralis_rascunho_v10')||'null')};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='irmao-da-estrada-auto-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
+  localStorage.setItem('irmao_backup_ultimo_download_v17',new Date().toISOString());estadoBackup();
+ }catch(e){const st=document.getElementById('backupStatus');if(st)st.textContent='Falha na tentativa de backup: '+e.message}
+}
+async function importar(ev){
+ let arquivo=ev.target.files[0];if(!arquivo)return;
+ try{
+  let dados=JSON.parse(await arquivo.text());let viagens=Array.isArray(dados)?dados:dados.viagens;
+  if(!Array.isArray(viagens)||!viagens.every(v=>v&&v.campos&&v.resumo))throw Error('Lista de viagens inválida');
+  let despesas=Array.isArray(dados)?[]:dados.despesasGerais;
+  if(despesas!==undefined&&!Array.isArray(despesas))throw Error('Lista de despesas inválida');
+  let rasc=Array.isArray(dados)?null:(dados.viagemEmAndamento??null);
+  if(rasc!==null&&(!rasc||typeof rasc!=='object'||Array.isArray(rasc)||!rasc.campos||typeof rasc.campos!=='object'||!Array.isArray(rasc.despesas)||!Array.isArray(rasc.abastecimentos)))throw Error('Viagem em andamento inválida');
+  if(!confirm('IMPORTANTE: a importação substituirá as viagens, despesas e a viagem em andamento deste navegador. Exporte um backup atual antes de continuar. Deseja substituir?'))return;
+  // Guarda os valores anteriores para tentar reverter uma falha de gravação.
+  const chaves=['stralis_viagens','stralis_despesas_gerais','stralis_rascunho_v10'];
+  const anteriores=chaves.map(k=>localStorage.getItem(k));
+  try{
+   localStorage.setItem(chaves[0],JSON.stringify(viagens));
+   if(despesas!==undefined)localStorage.setItem(chaves[1],JSON.stringify(despesas));
+   if(rasc!==null)localStorage.setItem(chaves[2],JSON.stringify(rasc));
+   else if(!Array.isArray(dados)&&dados.versao>=6)localStorage.removeItem(chaves[2]);
+  }catch(erro){chaves.forEach((k,i)=>{try{if(anteriores[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,anteriores[i])}catch(_){}});throw erro}
+  editViagem=null;editAb=null;editDesp=null;despesasAtuais=[];abastecimentos=[];
+  ids.forEach(id=>$(id).value='');restaurar();mostrar();mostrarGerais();mostrarMensal();calc();
+  tentarBackupAutomatico();alert('Backup importado! '+viagens.length+' viagem(ns) recuperada(s).'+(rasc?' Viagem em andamento restaurada.':''));
+ }catch(erro){alert('Não foi possível importar: '+erro.message)}finally{ev.target.value=''}
+}
+function adicionarDesp(){let valor=Number(($('valorDesp').value||'0').replace(/\./g,'').replace(',','.'));if(!(valor>0)){alert('Informe um valor maior que zero.');return}let item={categoria:$('catDesp').value,valor,descricao:$('descDesp').value,data:$('despData').value||hoje()};if(editDesp!==null)despesasAtuais[editDesp]=item;else despesasAtuais.push(item);editDesp=null;$('despData').value=hoje();$('valorDesp').value='';$('descDesp').value='';mostrarDespesas();calc();rascunho()}
+function mostrarDespesas(){let el=$('despesasLista');el.replaceChildren();despesasAtuais.forEach((d,i)=>{let a=document.createElement('article');a.textContent=(d.data?d.data+' · ':'')+d.categoria+' — '+br(d.valor)+(d.descricao?' — '+d.descricao:'');let b=document.createElement('button');b.className='secondary';b.textContent='Remover';b.onclick=()=>{editDesp=null;despesasAtuais.splice(i,1);mostrarDespesas();calc();rascunho()};a.appendChild(botaoEditar(()=>{editDesp=i;$('catDesp').value=d.categoria;$('valorDesp').value=d.valor;$('descDesp').value=d.descricao||'';$('despData').value=d.data||$('data').value||hoje();atualizarPrecoCalculado();window.scrollTo(0,0)}));a.appendChild(b);el.appendChild(a)});$('totalDespesas').textContent=br(despesasAtuais.reduce((t,d)=>t+d.valor,0))}
+function gerais(){try{return JSON.parse(localStorage.getItem('stralis_despesas_gerais')||'[]')}catch{return []}}
+function salvarGeral(){let valor=Number(($('geralValor').value||'0').replace(/\./g,'').replace(',','.'));if(!(valor>0)){alert('Informe o valor da despesa.');return}let a=gerais();let item={id:editGeral??Date.now(),data:$('geralData').value||hoje(),categoria:$('geralCat').value,valor,descricao:$('geralDesc').value};if(editGeral!==null){let i=a.findIndex(x=>x.id===editGeral);if(i<0)return;a[i]=item}else a.unshift(item);try{localStorage.setItem('stralis_despesas_gerais',JSON.stringify(a))}catch(e){alert('Falha ao salvar');return}editGeral=null;tentarBackupAutomatico();alert('Registro salvo com sucesso');$('geralValor').value='';$('geralDesc').value='';$('geralCat').selectedIndex=0;$('geralData').value=hoje();mostrarGerais()}
+function mostrarGerais(){mostrarMensal();let a=gerais(),el=$('listaGerais');el.replaceChildren();$('totalGerais').textContent=br(a.reduce((t,d)=>t+d.valor,0));a.forEach(d=>{let x=document.createElement('article');x.textContent=(d.data||'Sem data')+' · '+d.categoria+' · '+br(d.valor)+(d.descricao?' · '+d.descricao:'');let b=document.createElement('button');b.className='secondary';b.textContent='Excluir';b.onclick=()=>{if(confirm('Excluir despesa?')){localStorage.setItem('stralis_despesas_gerais',JSON.stringify(gerais().filter(v=>v.id!==d.id)));mostrarGerais()}};x.appendChild(botaoEditar(()=>{editGeral=d.id;$('geralData').value=d.data||hoje();$('geralCat').value=d.categoria;$('geralValor').value=d.valor;$('geralDesc').value=d.descricao||'';atualizarPrecoCalculado();window.scrollTo(0,0)}));x.appendChild(b);el.appendChild(x)})}
+
+
+function mostrarMensal(){
+ const campo=$('mesMensal');if(!campo)return;
+ const mes=campo.value;
+ const viagens=lista().filter(v=>String(v.campos?.data||'').slice(0,7)===mes);
+ const despesas=gerais().filter(d=>String(d.data||'').slice(0,7)===mes);
+ const valor=s=>Number(String(s??'0').replace(/\./g,'').replace(',','.'))||0;
+ const faturamento=viagens.reduce((s,v)=>s+valor(v.campos?.frete),0);
+ const km=viagens.reduce((s,v)=>s+(Number(v.resumo?.km)||0),0);
+ const diesel=viagens.reduce((s,v)=>s+(Number(v.resumo?.diesel)||0),0);
+ const saldoViagens=viagens.reduce((s,v)=>s+(Number(v.resumo?.saldo)||0),0);
+ const custosViagens=faturamento-saldoViagens;
+ const custosGerais=despesas.reduce((s,d)=>s+(Number(d.valor)||0),0);
+ const reserva=viagens.reduce((s,v)=>s+(Number(v.resumo?.reserva)||0),0);
+ const saldoMes=saldoViagens-custosGerais;
+ const saldoComReserva=saldoMes-reserva;
+ const metricas=[['Viagens',String(viagens.length)],['Faturamento',br(faturamento)],['Saldo do mês',br(saldoMes)],['Saldo/km',km?br(saldoMes/km)+'/km':'—']];
+ const el=$('metricasMensais');el.replaceChildren();for(const [rotulo,valor] of metricas){const box=document.createElement('div'),lab=document.createElement('small'),val=document.createElement('div');lab.textContent=rotulo;val.className='metric';val.textContent=valor;box.append(lab,val);el.append(box)}
+ const linhas=[['Faturamento de fretes',faturamento],['Combustível das viagens',-diesel],['Outros custos das viagens',-(custosViagens-diesel)],['Despesas gerais do mês',-custosGerais],['Saldo operacional mensal',saldoMes],['Reserva de manutenção estimada',-reserva],['Saldo após reserva',saldoComReserva]];
+ const corpo=$('tabelaMensal');corpo.replaceChildren();for(const [nome,n] of linhas){const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');a.textContent=nome;b.textContent=br(n);tr.append(a,b);corpo.append(tr)}
+ $('notaMensal').textContent=`${fmt(km)} km registrados no mês. Despesas gerais: ${despesas.length} lançamento(s). A reserva é uma provisão, não um gasto efetivo. O saldo não é lucro líquido contábil: não inclui custos, tributos ou depreciação não registrados. Viagens e despesas sem data ficam fora do mês selecionado.`;
+}
+
+function mostrarRelatorio(){
+ const tbody=$('corpoRel'),res=$('resumoRel');if(!tbody||!res)return;
+ const mes=$('mesRel').value,filtrar=$('periodoRel').value==='mes';
+ const viagens=lista().filter(v=>!filtrar||String(v.campos?.data||'').startsWith(mes));
+ const mapa=new Map();let semData=0;
+ for(const v of viagens){const c=v.campos||{},r=v.resumo||{};
+  const nome=String(c.transportadora||'').trim()||'Não informada';
+  if(!c.data)semData++;
+  const frete=Number(String(c.frete||'0').replace(/\./g,'').replace(',','.'))||0;
+  const saldo=Number(r.saldo)||0,km=Number(r.km)||0;
+  if(!mapa.has(nome))mapa.set(nome,{nome,n:0,frete:0,saldo:0,km:0});
+  const x=mapa.get(nome);x.n++;x.frete+=frete;x.saldo+=saldo;x.km+=km;
+ }
+ const grupos=[...mapa.values()].sort((a,b)=>b.saldo-a.saldo);
+ const total=grupos.reduce((a,x)=>({n:a.n+x.n,frete:a.frete+x.frete,saldo:a.saldo+x.saldo,km:a.km+x.km}),{n:0,frete:0,saldo:0,km:0});
+ res.replaceChildren();for(const [rotulo,valor] of [['Viagens',String(total.n)],['Faturamento',br(total.frete)],['Saldo operacional',br(total.saldo)],['Saldo por km',total.km?br(total.saldo/total.km)+'/km':'—']]){const d=document.createElement('div'),l=document.createElement('small'),v=document.createElement('div');l.textContent=rotulo;v.className='metric';v.textContent=valor;d.append(l,v);res.append(d)}
+ tbody.replaceChildren();for(const x of grupos){const tr=document.createElement('tr');const vals=[x.nome,String(x.n),br(x.frete),br(x.frete-x.saldo),br(x.saldo),x.km?br(x.saldo/x.km)+'/km':'—'];for(const t of vals){const td=document.createElement('td');td.textContent=t;tr.append(td)}tbody.append(tr)}
+ if(!grupos.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Nenhuma viagem salva neste período.';tr.append(td);tbody.append(tr)}
+ $('notaRel').textContent=(semData?'Há '+semData+' viagem(ns) sem data entre os registros exibidos. ':'')+'Valores baseados nos dados salvos. Despesas gerais, reserva de manutenção e impostos não lançados nas viagens não são abatidos aqui.';
+}
+
+function botaoEditar(fn){let b=document.createElement("button");b.type="button";b.className="secondary";b.textContent="Editar";b.onclick=fn;return b}function editarViagem(v){if((editViagem!==null||$("origem").value||$("destino").value||$("frete").value||abastecimentos.length||despesasAtuais.length)&&!confirm("Substituir o rascunho atual pela viagem salva?"))return;limpar();editViagem=v.id;ids.forEach(k=>$(k).value=v.campos[k]??"");if(!v.campos.pedagioValor && v.campos.pedagios){$("pedagioValor").value=v.campos.pedagios;$("pedagioPagador").value="motorista";$("pedagios").value="";}abastecimentos=structuredClone(v.abastecimentos||[]);despesasAtuais=structuredClone(v.despesas||[]);document.querySelector("[data-panel=viagem] h2").textContent="Editando viagem finalizada";mostrarAbast();mostrarDespesas();atualizarCarimbos();calc();rascunho();abrirAba("viagem")}function hoje(){return agora().slice(0,10)}function agora(){let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}function marcar(id){$(id).value=agora();rascunho()}
+function rascunho(){try{localStorage.setItem('stralis_rascunho_v10',JSON.stringify({campos:obter(),despesas:despesasAtuais,abastecimentos,editViagem}))}catch(e){return false}return true}
+function restaurar(){ $('data').value=hoje();try{let r=JSON.parse(localStorage.getItem('stralis_rascunho_v10'));if(r){editViagem=r.editViagem??null;ids.forEach(k=>{if(r.campos[k]!=null)$(k).value=r.campos[k]});despesasAtuais=r.despesas||[];abastecimentos=r.abastecimentos||[]}}catch(e){}mostrarAbast();mostrarDespesas();calc()}
+function mostrarAbast(){let el=$('abastLista');el.replaceChildren();abastecimentos.forEach((b,i)=>{let a=document.createElement('article');a.textContent=(b.data?b.data+' · ':'')+b.posto+' · '+b.litros+' L · '+br(b.total??(b.litros*b.preco));let x=document.createElement('button');x.textContent='Remover';x.className='secondary';x.onclick=()=>{editAb=null;abastecimentos.splice(i,1);mostrarAbast();calc();rascunho()};a.append(botaoEditar(()=>{editAb=i;let k=b.trecho||"Ida";$("trechoUI").value=k.toLowerCase();trocarTrecho();for(let j of ["Ida","Volta"])for(let f of ["posto","litros","preco","total"])$(f+j).value="";$("posto"+k).value=b.posto;$("litros"+k).value=b.litros;$("preco"+k).value=b.preco;$("total"+k).value=(Number(b.total??(b.litros*b.preco))).toFixed(2).replace(".",",");$("abData").value=b.data||$("data").value||hoje();atualizarPrecoCalculado();window.scrollTo(0,0)}));a.append(x);el.append(a)})}
+function salvarAbast(){let novos=[];for(let k of ['Ida','Volta']){let l=num('litros'+k),total=num('total'+k),p=l>0?total/l:0;if($('litros'+k).value||$('total'+k).value||$('posto'+k).value){if(!(l>0&&p>0)){alert('Informe litros e valor total válidos.');return}novos.push({posto:$('posto'+k).value,litros:l,preco:p,total:Number(total.toFixed(2)),data:$('abData').value||hoje(),trecho:k})}}if(!novos.length){alert('Informe um abastecimento.');return}let anterior=obter();let backupAb=abastecimentos.slice();if(editAb!==null){if(novos.length!==1){alert("Edite um abastecimento por vez");return}abastecimentos[editAb]=novos[0]}else abastecimentos.push(...novos);for(let k of ['Ida','Volta'])for(let f of ['posto','litros','preco','total'])$(f+k).value='';if(!rascunho()){abastecimentos=backupAb;ids.forEach(k=>$(k).value=anterior[k]);alert('Falha ao salvar. Campos mantidos.');return}editAb=null;$('abData').value=hoje();atualizarPrecoCalculado();mostrarAbast();calc();alert('Registro salvo na viagem com sucesso')}
+ids.forEach(id=>$(id).addEventListener('input',()=>{calc();rascunho()}));restaurar();mostrar();$('geralData').value=hoje();$('mesMensal').value=hoje().slice(0,7);$('mesRel').value=hoje().slice(0,7);mostrarGerais();mostrarRelatorio();mostrarMensal();
+
+function abrirAba(nome){document.querySelectorAll('[data-panel]').forEach(el=>el.classList.toggle('visible',el.dataset.panel===nome));document.querySelectorAll('[data-tab]').forEach(el=>{let ativo=el.dataset.tab===nome;el.classList.toggle('active',ativo);el.setAttribute('aria-selected',ativo?'true':'false')});if(nome==='relatorios')mostrarRelatorio();if(nome==='mensal')mostrarMensal();window.scrollTo(0,0)}
+function trocarTrecho(){let t=$('trechoUI').value;document.querySelectorAll('.fuel-ida,.fuel-volta').forEach(e=>e.style.display=e.classList.contains('fuel-'+t)?'block':'none')}
+function atualizarCarimbos(){for(let k of ['origem','destino','retorno']){$('stamp-'+k).hidden=!($(k+'Chegada').value||$(k+'Saida').value);$('stamp-'+k).textContent=['Chegada: '+($(k+'Chegada').value.replace('T',' ')||'—'),'Saída: '+($(k+'Saida').value.replace('T',' ')||'—')].join(' · ')}}
+const marcarOriginal=marcar;marcar=function(id){marcarOriginal(id);atualizarCarimbos()};document.querySelectorAll('input[type=datetime-local]').forEach(e=>e.addEventListener('input',atualizarCarimbos));const limparOriginal=limpar;limpar=function(){limparOriginal();atualizarCarimbos()};$('abData').value=hoje();$('despData').value=hoje();if(!$('pedagioPagador').value)$('pedagioPagador').value='motorista';if(editViagem!==null)document.querySelector('[data-panel=viagem] h2').textContent='Editando viagem finalizada';atualizarCarimbos();trocarTrecho();abrirAba('inicio');</script><script>
+(function(){
+ const a=document.getElementById('kmInicioRapido'),b=document.getElementById('kmFimRapido');
+ const originalA=document.getElementById('kmInicio'),originalB=document.getElementById('kmFim');
+ function sync(source,target){target.value=source.value;target.dispatchEvent(new Event('input',{bubbles:true}));resumo()}
+ a.addEventListener('input',()=>sync(a,originalA));b.addEventListener('input',()=>sync(b,originalB));
+ function resumo(){let x=Number(a.value.replace(/\./g,'')),y=Number(b.value.replace(/\./g,''));document.getElementById('kmResumoRapido').textContent=a.value&&b.value?(y>=x?'Distância: '+(y-x).toLocaleString('pt-BR')+' km':'Confira: KM final menor que o inicial'):''}
+ function atualizar(){a.value=originalA.value;b.value=originalB.value;resumo()}
+ originalA.addEventListener('input',atualizar);originalB.addEventListener('input',atualizar);
+ // Also refresh after existing editing/reset handlers finish.
+ for(const fn of ['editarViagem','limpar']){const old=window[fn];if(typeof old==='function')window[fn]=function(...args){const r=old.apply(this,args);atualizar();return r}}
+ atualizar();
+ window.ouvirViagem=function(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const status=document.getElementById('vozStatus'),btn=document.getElementById('btnVoz');
+ if(!Speech){status.textContent='Reconhecimento de voz indisponível neste navegador. Use o teclado ou o microfone do teclado Android.';return}
+ let r=new Speech();r.lang='pt-BR';r.interimResults=false;r.maxAlternatives=1;
+ btn.disabled=true;btn.textContent='🎙️ Ouvindo...';status.textContent='Fale KM inicial, KM final e valor do frete.';
+ r.onresult=e=>{const fala=e.results[0][0].transcript.toLowerCase();const n='([\d.,]+)';const rx=[new RegExp('(?:km|quilometragem|hod[oô]metro)\s*(?:inicial|in[ií]cio|de partida)\s*[:=]?\s*'+n,'i'),new RegExp('(?:km|quilometragem|hod[oô]metro)\s*(?:final|de chegada)\s*[:=]?\s*'+n,'i'),new RegExp('(?:frete|valor(?:\s+do\s+frete)?)\s*[:=]?\s*(?:r\$\s*)?'+n,'i')];
+ const toNum=t=>{if(t.includes(',')&&t.includes('.'))return t.replace(/\./g,'').replace(',','.');if(t.includes(','))return t.replace(',','.');if(/^\d{1,3}(?:\.\d{3})+$/.test(t))return t.replace(/\./g,'');return t};
+ let count=0;[a,b,document.getElementById('frete')].forEach((field,i)=>{const m=fala.match(rx[i]);if(m){field.value=toNum(m[1]);field.dispatchEvent(new Event('input',{bubbles:true}));count++}});
+ status.textContent=count?`Reconhecido: “${fala}”. ${count} campo(s) preenchido(s). Confira antes de salvar.`:`Ouvi: “${fala}”, mas não identifiquei os valores. Tente: KM inicial 245300, KM final 245680, frete 2800.`;resumo()};
+ r.onerror=e=>{status.textContent='Não foi possível usar o microfone ('+e.error+'). Você pode digitar normalmente.'};
+ r.onend=()=>{btn.disabled=false;btn.textContent='🎙️ Preencher por voz'};
+ try{r.start()}catch(e){btn.disabled=false;btn.textContent='🎙️ Preencher por voz';status.textContent='Não foi possível iniciar a gravação. Use o teclado.'}
+ };
+})();
+</script><script>document.addEventListener('DOMContentLoaded',estadoBackup);</script>
+<script>
+function atualizarPrecoCalculado(){
+  for(const k of ['Ida','Volta']){
+    const litros=Number((document.getElementById('litros'+k)?.value||'').replace(/\./g,'').replace(',','.'))||0;
+    const total=Number((document.getElementById('total'+k)?.value||'').replace(/\./g,'').replace(',','.'))||0;
+    const preco=litros>0?total/litros:0;
+    document.getElementById('preco'+k).value=preco?String(preco):'';
+    document.getElementById('precoCalculado'+k).textContent=litros>0&&total>0?preco.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:3,maximumFractionDigits:3}):'—';
+  }
+}
+document.addEventListener('input',e=>{
+ if(['litrosIda','litrosVolta','totalIda','totalVolta'].includes(e.target?.id))atualizarPrecoCalculado();
+});
+</script>
+
+<script>
+(function(){
+  const moeda=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const numero=s=>{s=String(s??'').trim();if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Number(s)||0};
+  function atualizarPainel(){
+    if(typeof abastecimentos==='undefined')return;
+    const diesel=abastecimentos.reduce((s,b)=>s+numero(b.total??(b.litros*b.preco)),0);
+    const litros=abastecimentos.reduce((s,b)=>s+numero(b.litros),0);
+    const el=document.getElementById('dieselTotalViagem');
+    if(el)el.textContent=moeda(diesel);
+    const qtd=document.getElementById('dieselQtdViagem');
+    if(qtd)qtd.textContent=abastecimentos.length+' abastecimento(s) • '+litros.toLocaleString('pt-BR',{maximumFractionDigits:2})+' litros';
+    const frete=numero(document.getElementById('frete')?.value);
+    const extras=(typeof despesasAtuais!=='undefined'?despesasAtuais:[]).reduce((s,d)=>s+numero(d.valor),0);
+    const alimentacao=numero(document.getElementById('alimentacao')?.value);
+    const outras=numero(document.getElementById('outras')?.value);
+    const pedagio=document.getElementById('pedagioPagador')?.value==='motorista'?numero(document.getElementById('pedagioValor')?.value):0;
+    const kmInicio=numero(document.getElementById('kmInicioRapido')?.value||document.getElementById('kmInicio')?.value);
+    const kmFim=numero(document.getElementById('kmFimRapido')?.value||document.getElementById('kmFim')?.value);
+    const km=kmFim>=kmInicio&&kmFim>0?kmFim-kmInicio:0;
+    const reserva=km*numero(document.getElementById('manutKm')?.value);
+    const saldo=frete-diesel-extras-alimentacao-outras-pedagio;
+    const r=document.getElementById('resumoParcialViagem');
+    if(r){
+      const linhas=[
+        ['Frete',frete],['Diesel',-diesel],['Pedágio pago por você',-pedagio],
+        ['Despesas da viagem',-(extras+alimentacao+outras)],
+        ['Saldo operacional parcial',saldo],['Reserva estimada de manutenção',-reserva],
+        ['Saldo após reserva',saldo-reserva]
+      ];
+      r.replaceChildren();
+      linhas.forEach(([nome,valor])=>{
+        const div=document.createElement('div');div.style.cssText='display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #40546e;padding:3px 0';
+        const a=document.createElement('span'),b=document.createElement('strong');
+        a.textContent=nome;b.textContent=moeda(valor);div.append(a,b);r.append(div);
+      });
+    }
+  }
+  // All user input changes (including fuel forms) refresh the panel.
+  document.addEventListener('input',atualizarPainel);
+  document.addEventListener('change',atualizarPainel);
+  // Existing functions update data arrays after save/edit/delete.
+  ['mostrarAbast','mostrarDespesas','limpar','restaurar','salvar','salvarAbast','adicionarDesp'].forEach(nome=>{
+    const original=window[nome];
+    if(typeof original==='function')window[nome]=function(...args){
+      const result=original.apply(this,args);
+      atualizarPainel();
+      return result;
+    };
+  });
+  atualizarPainel();
+})();
+</script>
+<script>
+(function(){
+  const moeda=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  function mostrarCombustivelNasDespesas(){
+    const lista=document.getElementById('dieselItensDespesas');
+    const total=document.getElementById('dieselDespesasTotal');
+    if(!lista||!total||typeof abastecimentos==='undefined')return;
+    lista.replaceChildren();
+    let soma=0;
+    if(!abastecimentos.length){const p=document.createElement('p');p.className='muted';p.textContent='Nenhum abastecimento registrado nesta viagem.';lista.append(p)}
+    abastecimentos.forEach(b=>{
+      const litros=Number(b.litros)||0,preco=Number(b.preco)||0,valor=litros*preco;soma+=valor;
+      const item=document.createElement('article');
+      item.textContent=[b.data||'',b.posto||'Posto não informado',litros.toLocaleString('pt-BR')+' L × '+moeda(preco),moeda(valor)].filter(Boolean).join(' · ');
+      lista.append(item);
+    });
+    total.textContent=moeda(soma);
+  }
+  for(const nome of ['mostrarAbast','restaurar','limpar','editarViagem','salvarAbast']){
+    const anterior=window[nome];
+    if(typeof anterior==='function')window[nome]=function(...args){const r=anterior.apply(this,args);mostrarCombustivelNasDespesas();return r};
+  }
+  mostrarCombustivelNasDespesas();
+})();
+</script>
+<script>
+(function(){
+const el=id=>document.getElementById(id);
+const n=v=>{let x=String(v??'').trim();if(x.includes(','))x=x.replace(/\./g,'').replace(',','.');return Number(x)||0};
+const money=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const mesDe=v=>String(v||'').slice(0,7);
+const campo=(c,k)=>n(c?.[k]);
+const month=el('mesResultado21');
+month.value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,7);
+function add(bucket,cat,amount,desc,date){amount=n(amount);if(!amount||!date||mesDe(date)!==month.value)return;let b=bucket.get(cat);if(!b){b={total:0,items:[]};bucket.set(cat,b)}b.total+=amount;b.items.push({desc,date,amount})}
+function calcular(){
+ if(!month.value)return;
+ let receitas=0;const bucket=new Map();
+ const saved=typeof lista==='function'?lista():[];
+ const draftEdit=typeof editViagem!=='undefined'?editViagem:null;
+ function viagem(campos,abast,desps,id,ativo){
+   const data=campos?.data||'';
+   if(mesDe(data)===month.value)receitas+=campo(campos,'frete');
+   for(const b of abast||[])add(bucket,'Combustível',(b.total!=null?n(b.total):n(b.litros)*n(b.preco)),(b.posto||'Posto não informado')+' · '+n(b.litros)+' L',b.data||data);
+   // Older records may keep fuel only in the original form.
+   if(!abast?.length){for(const trecho of ['Ida','Volta'])add(bucket,'Combustível',campo(campos,'litros'+trecho)*campo(campos,'preco'+trecho),'Abastecimento '+trecho,data)}
+   const ped=campos?.pedagioValor!==''&&campos?.pedagioValor!=null?campo(campos,'pedagioValor'):campo(campos,'pedagios');
+   let itensPed=[];try{itensPed=JSON.parse(campos?.pedagioItens||'[]')}catch(e){};
+   if(Array.isArray(itensPed)&&itensPed.length){for(const item of itensPed){if(item.pagador==='motorista')add(bucket,'Pedágio',item.valor,item.praca||'Pedágio',item.data||data)}}
+   else if((campos?.pedagioPagador||'motorista')==='motorista')add(bucket,'Pedágio',ped,'Pedágio da viagem',data);
+   add(bucket,'Alimentação',campo(campos,'alimentacao'),'Alimentação da viagem',data);
+   add(bucket,'Outras despesas',campo(campos,'outras'),'Outras despesas da viagem',data);
+   for(const d of desps||[])add(bucket,d.categoria||'Outras despesas',d.valor,d.descricao||'Despesa da viagem',d.data||data);
+ }
+ for(const v of saved){if(v.id===draftEdit)continue;viagem(v.campos,v.abastecimentos,v.despesas,v.id,false)}
+ // Draft of current trip is counted only once; editing a saved trip replaces that record in the view.
+ if(typeof obter==='function' && typeof abastecimentos!=='undefined' && typeof despesasAtuais!=='undefined'){
+   const c=obter();
+   if(c.frete||abastecimentos.length||despesasAtuais.length||c.pedagioValor||c.alimentacao||c.outras)viagem(c,abastecimentos,despesasAtuais,draftEdit,true);
+   else if(draftEdit!==null){const old=saved.find(v=>v.id===draftEdit);if(old)viagem(old.campos,old.abastecimentos,old.despesas,old.id,false)}
+ }
+ for(const d of typeof gerais==='function'?gerais():[])add(bucket,d.categoria||'Outras despesas',d.valor,d.descricao||'Despesa geral',d.data);
+ const despesas=[...bucket.values()].reduce((s,b)=>s+b.total,0),saldo=receitas-despesas;
+ el('saldoMensal21').textContent=money(saldo);el('saldoMensal21').style.color=saldo<0?'#ff7777':'#8de3aa';
+ el('statusMensal21').textContent=saldo<0?'🔴 Negativo':saldo>0?'🟢 Positivo':'Sem saldo';
+ el('receitasMensal21').textContent=money(receitas);el('despesasMensal21').textContent=money(despesas);
+ const parent=el('categoriasMensais21');parent.replaceChildren();
+ if(!bucket.size){const p=document.createElement('p');p.className='muted';p.textContent='Nenhuma despesa registrada neste mês.';parent.append(p)}
+ for(const [cat,b] of [...bucket.entries()].sort((a,b)=>b[1].total-a[1].total)){
+   const d=document.createElement('details');d.className='stage';const sum=document.createElement('summary');sum.style.cursor='pointer';sum.textContent=cat+' — '+money(b.total);d.append(sum);
+   for(const item of b.items){const p=document.createElement('p');p.className='note';p.textContent=item.date+' · '+item.desc+' · '+money(item.amount);d.append(p)}parent.append(d)
+ }
+}
+month.addEventListener('change',calcular);
+document.addEventListener('input',()=>{if(document.querySelector('[data-panel="resultado"].visible'))calcular()});
+document.addEventListener('change',()=>{if(document.querySelector('[data-panel="resultado"].visible'))calcular()});
+const originalAbrir=window.abrirAba;
+window.abrirAba=function(nome){originalAbrir(nome);if(nome==='resultado')calcular()};
+// Refresh after saving/removing expenses and fuel; refreshed on next opening too.
+for(const fn of ['salvarAbast','adicionarDesp','salvarGeral','salvar','gravar','mostrarDespesas','mostrarAbast','mostrarGerais','restaurar']){
+ const orig=window[fn];if(typeof orig==='function')window[fn]=function(...args){const r=orig.apply(this,args);calcular();return r};
+}
+window.abrirAba('resultado');
+})();
+</script><script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const parse=v=>{let x=String(v??'').trim().replace(/\s/g,'');if(x.includes(','))x=x.replace(/\./g,'').replace(',','.');return Number(x)||0};
+ const brl=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ const decimal=(n,d=3)=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+ const source={Ida:'preco',Volta:'preco'};
+ function calcularFuel(k){
+  const l=parse($('litros'+k).value),p=$('preco'+k),t=$('total'+k);
+  if(source[k]==='total'){
+    if(l>0 && parse(t.value)>0)p.value=decimal(parse(t.value)/l,6);
+    else if(!parse(t.value))p.value='';
+  }else{
+    t.value=l>0&&parse(p.value)>0?decimal(l*parse(p.value),2):'';
+  }
+ }
+ for(const k of ['Ida','Volta']){
+  $('preco'+k).addEventListener('input',()=>{source[k]='preco';calcularFuel(k)});
+  $('total'+k).addEventListener('input',()=>{source[k]='total';calcularFuel(k)});
+  $('litros'+k).addEventListener('input',()=>calcularFuel(k));
+ }
+ // Explicit paid total takes precedence at save; preserve exact cents and high-precision unit price.
+ const originalSalvar=window.salvarAbast;
+ window.salvarAbast=function(){
+  for(const k of ['Ida','Volta'])if(source[k]==='total'&&parse($('total'+k).value)>0&&parse($('litros'+k).value)>0){
+   $('preco'+k).value=String(parse($('total'+k).value)/parse($('litros'+k).value));
+  }
+  const r=originalSalvar.apply(this,arguments);
+  for(const k of ['Ida','Volta']){source[k]='preco';calcularFuel(k)}
+  return r;
+ };
+ // When editing a saved fuel record, recalculate visible total.
+ const oldMostrar=window.mostrarAbast;
+ window.mostrarAbast=function(){const r=oldMostrar.apply(this,arguments);for(const k of ['Ida','Volta']){source[k]='preco';calcularFuel(k)};return r};
+ window.addEventListener('click',e=>{if(e.target?.textContent?.trim()==='Editar')setTimeout(()=>{for(const k of ['Ida','Volta']){source[k]='preco';calcularFuel(k)}},0)});
+ let tolls=[];
+ function load(){try{const a=JSON.parse($('pedagioItens').value||'[]');tolls=Array.isArray(a)?a:[]}catch(e){tolls=[]}render()}
+ function render(){
+  const list=$('listaPedagios22');list.replaceChildren();
+  tolls.forEach((p,i)=>{const line=document.createElement('div');line.className='stage';line.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px';
+   const label=document.createElement('span');label.textContent=(p.praca||'Pedágio')+' · '+brl(p.valor)+(p.pagador==='motorista'?' · Seu custo':' · Pago pela transportadora');
+   const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Remover';del.style.cssText='width:auto;min-width:80px';del.onclick=()=>{tolls.splice(i,1);save()};line.append(label,del);list.append(line)});
+  $('totalPedagios22').textContent='Total das praças: '+brl(tolls.reduce((s,p)=>s+parse(p.valor),0))+' · Seu custo: '+brl(tolls.reduce((s,p)=>s+(p.pagador==='motorista'?parse(p.valor):0),0));
+ }
+ function save(){
+  $('pedagioItens').value=JSON.stringify(tolls);
+  $('pedagioValor').value=String(tolls.reduce((s,p)=>s+(p.pagador==='motorista'?parse(p.valor):0),0));
+  $('pedagioPagador').value='motorista';
+  render();if(typeof calc==='function')calc();if(typeof rascunho==='function')rascunho();
+  document.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+ window.adicionarPedagio22=function(){
+  const valor=parse($('valorPedagio22').value);if(!(valor>0)){alert('Informe um valor de pedágio maior que zero.');return}
+  tolls.push({praca:$('pracaPedagio22').value.trim(),valor,pagador:$('pagadorPedagio22').value,forma:$('formaPedagio22').value,data:$('data').value||new Date().toISOString().slice(0,10)});
+  $('pracaPedagio22').value='';$('valorPedagio22').value='';save();
+ };
+ // Rehydrate list after draft restoration, trip edit and clear.
+ for(const nome of ['restaurar','editarViagem','limpar']){
+  const old=window[nome];if(typeof old==='function')window[nome]=function(...args){const r=old.apply(this,args);load();return r};
+ }
+ // The original script has already restored the draft by this point.
+ load();
+})();
+</script>
+<script>
+/* V25: entrada numérica brasileira, com agrupamento de milhares.
+   Dinheiro/litros: centavos automáticos; hodômetro: inteiro. */
+(function(){
+ const dinheiro=new Set(['frete','valorPedagio22','pedagioValor','alimentacao','outras','valorDesp','geralValor','totalIda','totalVolta']);
+ const litros=new Set(['litrosIda','litrosVolta']);
+ const km=new Set(['kmInicioRapido','kmFimRapido','kmInicio','kmFim','kmIda','kmVolta']);
+ const tres=new Set(['manutKm']);
+ const todos=new Set([...dinheiro,...litros,...km,...tres]);
+ function mascarar(el){
+   const raw=el.value.replace(/\D/g,'');
+   if(!raw){el.value='';return}
+   const casas=km.has(el.id)?0:tres.has(el.id)?3:2;
+   const n=Number(raw)/10**casas;
+   el.value=n.toLocaleString('pt-BR',{useGrouping:true,minimumFractionDigits:casas,maximumFractionDigits:casas});
+   try{el.setSelectionRange(el.value.length,el.value.length)}catch(_){}
+ }
+ // Capture ensures other handlers see already formatted values.
+ document.addEventListener('input',e=>{
+   const el=e.target;
+   if(!(el instanceof HTMLInputElement)||!todos.has(el.id))return;
+   mascarar(el);
+ },true);
+ for(const id of todos){
+   const el=document.getElementById(id);
+   if(!el)continue;
+   el.setAttribute('inputmode','numeric');el.setAttribute('autocomplete','off');
+   el.placeholder=km.has(id)?'0':tres.has(id)?'0,000':'0,00';
+ }
+})();
+</script>
+</body></html>
